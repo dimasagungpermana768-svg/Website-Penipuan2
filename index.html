@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaspadaSosmed - Pusat Edukasi & Cek Penipuan Media Sosial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">🛡️ Waspada<span>Sosmed</span></a>
+            <ul class="nav-links">
+                <li><a href="#cek-penipu">Cek Penipu</a></li>
+                <li><a href="#modus">Jenis Modus</a></li>
+                <li><a href="#kuis">Simulasi Kuis</a></li>
+                <li><a href="#lapor">Lapor Kasus</a></li>
+                <li><a href="#darurat" class="btn-nav-danger">Langkah Darurat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO & FITUR CEK DATABASE MYSQL -->
+    <header class="hero" id="cek-penipu">
+        <div class="container hero-box">
+            <span class="badge-warning">⚠️ Pusat Literasi Keamanan Digital</span>
+            <h1>Jangan Jadi Korban Berikutnya. Cek & Kenali Modus Penipuan Sosmed.</h1>
+            <p>Periksa nomor WhatsApp, username media sosial, atau tautan mencurigakan sebelum bertransaksi.</p>
+
+            <div class="search-card">
+                <form id="form-cek" class="search-form">
+                    <input type="text" id="input-cek" placeholder="Masukkan No. HP, @username, atau link (misal: 081299887766)..." required>
+                    <button type="submit" class="btn-primary">Periksa Sekarang</button>
+                </form>
+                <div id="hasil-cek" class="search-result hidden"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KATALOG MODUS PENIPUAN -->
+    <section class="section" id="modus">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kenali Modus Penipuan Populer</h2>
+                <p>Filter berdasarkan platform untuk melihat pola yang sering digunakan pelaku.</p>
+            </div>
+
+            <div class="filter-group" id="filter-buttons">
+                <button class="filter-btn active" data-platform="Semua">Semua Platform</button>
+                <button class="filter-btn" data-platform="WhatsApp">WhatsApp</button>
+                <button class="filter-btn" data-platform="Instagram">Instagram</button>
+                <button class="filter-btn" data-platform="TikTok">TikTok</button>
+                <button class="filter-btn" data-platform="Facebook">Facebook</button>
+            </div>
+
+            <div class="grid-cards" id="modus-container">
+                <!-- Kartu modus diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULASI KUIS INTERAKTIF -->
+    <section class="section bg-light" id="kuis">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simulasi: Tebak Penipuan atau Asli?</h2>
+                <p>Uji kepekaanmu mengenali pesan jebakan di media sosial.</p>
+            </div>
+
+            <div class="quiz-box" id="quiz-container">
+                <!-- Konten kuis diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM LAPOR PENIPUAN & DATA REALTIME MYSQL -->
+    <section class="section" id="lapor">
+        <div class="container lapor-grid">
+            <div class="form-card">
+                <h3>📢 Laporkan Akun / Nomor Penipu</h3>
+                <p>Bantu pengguna lain dengan membagikan data pelaku ke database.</p>
+                <form id="form-lapor">
+                    <label>Kategori Target</label>
+                    <select id="lapor-kategori" required>
+                        <option value="Nomor HP / WA">Nomor HP / WhatsApp</option>
+                        <option value="Akun Medsos">Akun Media Sosial (@username)</option>
+                        <option value="Link Phishing">Link / Website Phishing</option>
+                    </select>
+
+                    <label>Platform</label>
+                    <select id="lapor-platform" required>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Facebook">Facebook</option>
+                    </select>
+
+                    <label>Nomor HP / Username / URL Penipu</label>
+                    <input type="text" id="lapor-target" placeholder="Contoh: 08123456789 atau @akun_palsu" required>
+
+                    <label>Kronologi Singkat</label>
+                    <textarea id="lapor-kronologi" rows="3" placeholder="Jelaskan modus yang digunakan pelaku..." required></textarea>
+
+                    <button type="submit" class="btn-danger full-width">Kirim Laporan ke Database</button>
+                </form>
+            </div>
+
+            <div class="recent-reports">
+                <h3>🚨 Laporan Terbaru dari Masyarakat</h3>
+                <div id="daftar-laporan" class="report-list">
+                    <p class="text-muted">Memuat data dari database...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LANGKAH DARURAT -->
+    <section class="section bg-navy text-white" id="darurat">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sudah Terlanjur Klik Link atau Transfer?</h2>
+                <p>Lakukan 4 langkah penyelamatan ini sesegera mungkin:</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">1</span>
+                    <h4>Putus Koneksi Internet</h4>
+                    <p>Aktifkan mode pesawat jika terlanjur menginstal file <code>.APK</code> asing agar pelaku tidak bisa mengendalikan HP dari jarak jauh.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">2</span>
+                    <h4>Hubungi Call Center Bank</h4>
+                    <p>Segera minta pemblokiran rekening dan kartu ATM melalui layanan resmi 24 jam bank terkait.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">3</span>
+                    <h4>Ganti Password & Aktifkan 2FA</h4>
+                    <p>Ubah kata sandi email utama, m-banking, dan media sosial menggunakan perangkat lain yang aman.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">4</span>
+                    <h4>Buat Laporan Resmi</h4>
+                    <p>Laporkan rekening ke <strong>CekRekening.id</strong>, nomor telepon ke <strong>AduanNomor.id</strong>, dan simpan bukti tangkapan layar untuk kepolisian.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 WaspadaSosmed — Proyek Edukasi Keamanan Digital. Jangan pernah bagikan kode OTP kepada siapa pun.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL MODUS -->
+    <div id="modal-modus" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="tutup-modal">&times;</span>
+            <span id="modal-platform" class="badge-danger">Platform</span>
+            <h3 id="modal-judul">Judul Modus</h3>
+            <p id="modal-deskripsi"></p>
+            <div class="modal-tips">
+                <strong>🛡️ Cara Pencegahan:</strong>
+                <p id="modal-pencegahan"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
